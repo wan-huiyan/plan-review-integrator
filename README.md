@@ -1,3 +1,13 @@
+> **This repo is retired. Use the copy in [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel/tree/main/skills/plan-review-integrator).**
+> It is newer and comes with the `roundtable` plugin. It takes findings from any structured review with severity ratings, so you do not need to run the panel.
+>
+> ```bash
+> claude plugin marketplace add wan-huiyan/agent-review-panel
+> claude plugin install roundtable@agent-review-panel
+> ```
+>
+> Installed from this repo before? Remove the old copy: `claude plugin uninstall plan-review-integrator@wan-huiyan-plan-review-integrator`, or delete `~/.claude/skills/plan-review-integrator` if you cloned it.
+
 # Plan-Review Integrator
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/plan-review-integrator)](https://github.com/wan-huiyan/plan-review-integrator/releases) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/plan-review-integrator)](LICENSE) [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/plan-review-integrator)](https://github.com/wan-huiyan/plan-review-integrator/commits)
 
@@ -39,7 +49,9 @@ Claude: [Reads both documents + project context]
 
 ## Installation
 
-**Claude Code (plugin install — recommended):**
+The commands below install this old, unmaintained copy.
+
+**Claude Code (plugin install):**
 ```bash
 # Add the marketplace, then install the plugin
 claude plugin marketplace add wan-huiyan/plan-review-integrator
@@ -48,7 +60,8 @@ claude plugin install plan-review-integrator@wan-huiyan-plan-review-integrator
 
 **Claude Code (git clone):**
 ```bash
-git clone https://github.com/wan-huiyan/plan-review-integrator.git ~/.claude/skills/plan-review-integrator
+git clone --depth 1 https://github.com/wan-huiyan/plan-review-integrator.git /tmp/plan-review-integrator
+mkdir -p ~/.claude/skills && cp -R /tmp/plan-review-integrator/plugins/plan-review-integrator ~/.claude/skills/plan-review-integrator
 ```
 
 **Cursor** (2.4+):
@@ -82,7 +95,6 @@ npx skills add wan-huiyan/plan-review-integrator --global
 | Pre-existing debt | Mixed in with plan defects | Explicitly classified and deferred |
 | Completeness audit items | Often ignored as "minor" | Elevated — systematic gaps get extra scrutiny |
 | Traceability | Informal "I think we got everything" | Table linking every finding to its action |
-| Time to integrate | 30-60 min per review report | 5-10 min including user confirmation |
 
 ## How It Works
 
